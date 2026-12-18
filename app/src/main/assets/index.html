@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2563EB" />
+  <title>PrintDit — Print Smarter, Manage Easier.</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="frontend/css/styles.css" />
+</head>
+<body>
+
+  <!-- AMBIENT FROSTED LIQUID GLASS BACKGROUND -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-inner">
+      <div class="splash-logo-wrap">
+        <img src="icon.png" alt="PrintDit Logo" class="splash-logo" />
+      </div>
+      <h1 class="splash-brand">PrintDit</h1>
+      <p class="splash-tagline">Print Smarter, Manage Easier.</p>
+      <div class="splash-loader"><div class="splash-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell">
+    <!-- SIDEBAR (Desktop & Mobile Slide Drawer) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <img src="icon.png" alt="PrintDit" class="brand-icon" />
+          <div>
+            <div class="brand-name">PrintDit</div>
+            <div class="brand-sub">Print Smarter, Manage Easier.</div>
+          </div>
+        </div>
+        <button id="btnCloseSidebar" class="icon-btn mobile-only" aria-label="Tutup Menu">✕</button>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div id="sidebarPrinterChip" class="printer-chip offline">
+          <span class="dot"></span>
+          <span id="sidebarPrinterName">Belum ada printer</span>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- MAIN AREA -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnOpenSidebar" class="icon-btn mobile-only" aria-label="Buka Menu">☰</button>
+          <div>
+            <h2 id="pageTitle" class="page-title">Dashboard</h2>
+            <div id="pageSubtitle" class="page-subtitle">Ringkasan status printer &amp; aktivitas</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="btnThemeToggle" class="icon-btn" title="Ganti Tema Light/Dark"></button>
+          <button id="btnNotifTop" class="icon-btn notif-btn" title="Notifikasi">
+            <span id="notifIconSlot"></span>
+            <span id="notifBadge" class="notif-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC PAGE CONTENT -->
+      <main id="pageContainer" class="page-container"></main>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <nav id="bottomNav" class="bottom-nav"></nav>
+    </div>
+  </div>
+
+  <!-- GLOBAL MODAL -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Modal</h3>
+        <button id="btnModalClose" class="icon-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- GLOBAL LOADING OVERLAY -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loadingText" class="loading-text">Memproses...</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- DEDICATED PRINT SURFACE -->
+  <div id="printArea"></div>
+
+  <!-- MODULAR BACKEND SERVICES -->
+  <script src="backend/storage.js"></script>
+  <script src="backend/pdfEngine.js"></script>
+  <script src="backend/printerService.js"></script>
+
+  <!-- MODULAR FRONTEND CORE -->
+  <script src="frontend/js/icons.js"></script>
+  <script src="frontend/js/i18n.js"></script>
+
+  <!-- MODULAR FRONTEND PAGES -->
+  <script src="frontend/js/pages/dashboard.js"></script>
+  <script src="frontend/js/pages/printCenter.js"></script>
+  <script src="frontend/js/pages/scanner.js"></script>
+  <script src="frontend/js/pages/printers.js"></script>
+  <script src="frontend/js/pages/queue.js"></script>
+  <script src="frontend/js/pages/documents.js"></script>
+  <script src="frontend/js/pages/imageEditor.js"></script>
+  <script src="frontend/js/pages/history.js"></script>
+  <script src="frontend/js/pages/settings.js"></script>
+  <script src="frontend/js/pages/notifications.js"></script>
+
+  <!-- APP BOOTSTRAP -->
+  <script src="frontend/js/app.js"></script>
+</body>
+</html>

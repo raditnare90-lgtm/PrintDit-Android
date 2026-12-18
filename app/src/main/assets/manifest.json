@@ -1,0 +1,16 @@
+{
+  "name": "PrintDit - Print Smarter, Manage Easier.",
+  "short_name": "PrintDit",
+  "description": "Aplikasi manajemen printer all-in-one untuk mencetak, memindai, mengelola dokumen, dan memantau aktivitas pencetakan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
